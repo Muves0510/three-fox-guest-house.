@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three Fox Guest House | Gutu</title>
+    <style>
+        /* =========================================
+           COLOR PALETTE (Edit these to match your image!)
+           ========================================= */
+        :root {
+            --primary-color: #C85A17;      /* Warm Fox Terracotta / Burnt Orange */
+            --primary-dark: #9E430D;       /* Darker shade for hover effects */
+            --secondary-color: #2C3531;    /* Deep Charcoal / Forest Slate */
+            --bg-light: #FAF8F5;           /* Warm Off-White Background */
+            --card-bg: #FFFFFF;            /* Clean White for Service Cards */
+            --text-dark: #222222;          /* Main Body Text */
+            --text-muted: #555555;         /* Secondary Text */
+            --whatsapp-green: #25D366;     /* WhatsApp Button Accent */
+        }
+
+        /* =========================================
+           GENERAL STYLES
+           ========================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* =========================================
+           HEADER & NAVIGATION
+           ========================================= */
+        header {
+            background-color: var(--secondary-color);
+            color: #FFFFFF;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            color: #FFFFFF;
+            letter-spacing: 0.5px;
+        }
+
+        nav a {
+            color: #FFFFFF;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            background: linear-gradient(rgba(44, 53, 49, 0.85), rgba(44, 53, 49, 0.85));
+            color: #FFFFFF;
+            text-align: center;
+            padding: 5rem 1.5rem;
+            border-bottom: 5px solid var(--primary-color);
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto 2rem auto;
+            color: #E0E0E0;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.6rem;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: #FFFFFF;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1EBE5D;
+        }
+
+        .btn-outline {
+            border: 2px solid #FFFFFF;
+            color: #FFFFFF;
+        }
+
+        .btn-outline:hover {
+            background-color: #FFFFFF;
+            color: var(--secondary-color);
+        }
+
+        /* =========================================
+           SERVICES SECTION
+           ========================================= */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            padding: 1.8rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--primary-color);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h4 {
+            color: var(--secondary-color);
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* =========================================
+           FEATURED IMAGE SECTION
+           ========================================= */
+        .image-showcase {
+            text-align: center;
+            margin: 2rem 0 4rem 0;
+        }
+
+        .image-showcase img {
+            max-width: 100%;
+            height: auto;
+            max-height: 500px;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            border: 4px solid var(--card-bg);
+        }
+
+        /* =========================================
+           CONTACT & LOCATION SECTION
+           ========================================= */
+        .contact-section {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 3rem 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+
+        .contact-details {
+            margin: 1.5rem 0 2rem 0;
+            font-size: 1.1rem;
+        }
+
+        .contact-details p {
+            margin-bottom: 0.6rem;
+        }
+
+        .contact-details strong {
+            color: var(--primary-color);
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            background-color: var(--secondary-color);
+            color: #CCCCCC;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+
+        /* =========================================
+           MOBILE RESPONSIVENESS
+           ========================================= */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            nav a {
+                margin: 0 0.75rem;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Three Fox Guest House</h1>
+        <nav>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact & Location</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2>Welcome to Three Fox Guest House</h2>
+        <p>Comfortable accommodation, warm hospitality, and reliable services in Gutu.</p>
+        <div class="btn-group">
+            <a href="https://wa.me" target="_blank" class="btn btn-whatsapp">Chat on WhatsApp</a>
+            <a href="#contact" class="btn btn-outline">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        
+        <!-- Services Section -->
+        <section id="services">
+            <h3 class="section-title">Services We Offer</h3>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h4>Comfortable Accommodation</h4>
+                    <p>Clean, spacious, and well-furnished rooms for solo travelers, couples, and families.</p>
+                </div>
+                <div class="service-card">
+                    <h4>Bed & Breakfast / Meals</h4>
+                    <p>Freshly prepared breakfast and delicious home-cooked meals available upon request.</p>
+                </div>
+                <div class="service-card">
+                    <h4>24/7 Power & Water</h4>
+                    <p>Reliable solar power backup and uninterrupted clean water supply throughout your stay.</p>
+                </div>
+                <div class="service-card">
+                    <h4>Free Wi-Fi</h4>
+                    <p>High-speed internet access to keep you connected for work or leisure.</p>
+                </div>
+                <div class="service-card">
+                    <h4>Secure Parking</h4>
+                    <p>Safe, walled, and gated on-site parking space for all guests.</p>
+                </div>
+                <div class="service-card">
+                    <h4>Event & Group Hosting</h4>
+                    <p>Accommodation packages for business travelers, church groups, and family gatherings.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Image Showcase -->
+        <section class="image-showcase">
+   <section id="gallery">
+      <h3>Our Property</h3>
+      <div class="gallery">
+        <!-- Make sure image1.jpeg and image2.jpeg are in the same folder as index.html -->
+        <img src="C:\Users\user\Documents\Three Fox Guest House\My Pictures\WhatsApp Image 2026-11-27 at 2.02.06 PM.jpeg" alt="Three Fox Guest House View 1">
+        <img src="C:\Users\user\Documents\Three Fox Guest House\My Pictures\WhatsApp Image 2026-11-28 at 8.43.48 AM.jpeg" alt="Three Fox Guest House View 2" width="500",height="700">
+
+      </div>
+    </section>
+
+    <!-- Contact Information & Location Section -->
+    <section id="contact">
+        <h3>Contact Information & Location</h3>
+        <div class="contact-box">
+            <div class="contact-details">
+                <p><strong>Phone:</strong> <a href="tel:+263784425790">0784425790</a></p>
+				 <p><strong>Phone:</strong> <a href="tel:+263771317627">0771 317 627</a></p>
+				 <p><strong>Phone:</strong> <a href="tel:+263783947113">0783947113</a></p>
+                <p><strong>WhatsApp:</strong> <a href="https://wa.me" target="_blank">0771 317 627</a></p>
+                <p><strong>Email:</strong> <a href="mailto:threefoxsguest@gmail.com">threefoxsguest@gmail.com</a></p>
+                <p><strong>Location:</strong> 1882 Munhende, Gutu</p>
+            </div>
+
+            <a href="tel:+263771317627" class="btn">Call Now</a>
+            <a href="https://wa.me" target="_blank" class="btn btn-whatsapp">WhatsApp Us</a>
+            <a href="mailto:threefoxguesthouse@gmail.com" class="btn">Send Email</a>
+			<a href="https://maps.app.goo.gl/MVXbSTDWweYVrUfb6" target="_blank">View Location on Google Maps</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Three Fox Guest House | 1882 Munhende, Gutu. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
